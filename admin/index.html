@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerTools Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin/style.css">
+    <link rel="icon" type="image/svg+xml" href="../vite.svg" />
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>PowerTools</h3>
+            </div>
+
+            <!-- Search Removed -->
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </div>
+
+                <div class="sidebar-section-title">Product Management</div>
+                <div class="nav-item" data-tab="brands">
+                    <span class="nav-icon">★</span> Brands
+                </div>
+                <div class="nav-item" data-tab="products">
+                    <span class="nav-icon">📦</span> Products
+                </div>
+
+                <div class="sidebar-section-title">Promotion Management</div>
+                <div class="nav-item" data-tab="slides">
+                    <span class="nav-icon">🖼️</span> Hero Slides
+                </div>
+                <div class="nav-item" data-tab="partners">
+                    <span class="nav-icon">🤝</span> Partners
+                </div>
+                <div class="nav-item" data-tab="pages">
+                    <span class="nav-icon">📄</span> Pages
+                </div>
+                <div class="nav-item" data-tab="services">
+                    <span class="nav-icon">🛠️</span> Services
+                </div>
+                <div class="nav-item" data-tab="footer">
+                    <span class="nav-icon">📝</span> Footer Use
+                </div>
+
+                <div class="sidebar-section-title">Settings</div>
+                <div class="nav-item" data-tab="company">
+                    <span class="nav-icon">🏢</span> Company Info
+                </div>
+                <div class="nav-item" data-tab="content">
+                    <span class="nav-icon">📝</span> Page Content
+                </div>
+                <div class="nav-item" data-tab="settings">
+                    <span class="nav-icon">⚙️</span> Settings
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="header-icon-btn">☰</button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <a href="../index.html" target="_blank" class="header-icon-link" title="View Live Site">
+                        🌐
+                    </a>
+                    <div class="user-profile">
+                        <div class="user-info">
+                            <div class="user-name">Admin User</div>
+                            <div class="user-role">Super Admin</div>
+                        </div>
+                        <div class="avatar">JU</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="main-content">
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content" style="display: block;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Total Products</div>
+                                <div class="stat-value" id="stat-products">0</div>
+                            </div>
+                            <div style="font-size: 2rem;">📦</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Total Brands</div>
+                                <div class="stat-value" id="stat-brands">0</div>
+                            </div>
+                            <div style="font-size: 2rem;">★</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Active Partners</div>
+                                <div class="stat-value" id="stat-partners">0</div>
+                            </div>
+                            <div style="font-size: 2rem;">🤝</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>
+                                <div class="stat-label">Hero Slides</div>
+                                <div class="stat-value" id="stat-slides">0</div>
+                            </div>
+                            <div style="font-size: 2rem;">🖼️</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Welcome to PowerTools Admin</h3>
+                        <p style="color: var(--color-text-secondary); margin-top: 0.5rem;">
+                            Select a category from the sidebar to manage your website content.
+                        </p>
+                        <div style="margin-top: 1.5rem">
+                            <button id="reset-data-btn" class="btn btn-secondary">Reset All Data to Default</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Tab -->
+                <div id="company-tab" class="tab-content" style="display: none;">
+                    <div class="card" style="max-width: 800px;">
+                        <h2 class="details-header">Company Details</h2>
+                        <form id="company-form">
+                            <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" id="company-name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Company Logo URL</label>
+                                <input type="text" id="company-logo" class="form-control" placeholder="images/logo.png">
+                                <input type="file" id="company-logo-upload" accept="image/*" class="form-control"
+                                    style="margin-top: 5px;">
+                                <small
+                                    style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                    Size: 200x50px (Transparent PNG)</small>
+                                <img id="company-logo-preview" class="form-preview-image">
+                            </div>
+                            <div class="form-group">
+                                <label>Favicon URL (Tab Icon)</label>
+                                <input type="text" id="company-favicon" class="form-control"
+                                    placeholder="images/favicon.png">
+                                <input type="file" id="company-favicon-upload" accept="image/*" class="form-control"
+                                    style="margin-top: 5px;">
+                                <small style="color: var(--color-text-secondary); display: block; margin-top: 5px;">
+                                    Recommended: 32x32px or 16x16px (PNG/ICO)</small>
+                                <img id="company-favicon-preview" class="form-preview-image"
+                                    style="width: 32px; height: 32px; object-fit: contain;">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="company-desc" rows="4" class="form-control"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" id="company-address" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Google Map Embed URL (src only)</label>
+                                <input type="text" id="company-map" class="form-control"
+                                    placeholder="https://www.google.com/maps/embed?pb=...">
+                                <small style="color: var(--color-text-secondary);">Copy the 'src' attribute from the
+                                    Google Maps Embed code.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="company-email" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" id="company-phone" class="form-control">
+                            </div>
+
+                            <!-- Social Media Section -->
+                            <h3 class="details-header"
+                                style="margin-top: 2rem; font-size: 1rem; color: var(--color-primary);">Social Media
+                                Links</h3>
+                            <div class="form-group">
+                                <label>Facebook URL</label>
+                                <input type="text" id="company-social-facebook" class="form-control"
+                                    placeholder="https://facebook.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>Instagram URL</label>
+                                <input type="text" id="company-social-instagram" class="form-control"
+                                    placeholder="https://instagram.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>Twitter / X URL</label>
+                                <input type="text" id="company-social-twitter" class="form-control"
+                                    placeholder="https://twitter.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>LinkedIn URL</label>
+                                <input type="text" id="company-social-linkedin" class="form-control"
+                                    placeholder="https://linkedin.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp Link (e.g. wa.me/1234567890)</label>
+                                <input type="text" id="company-social-whatsapp" class="form-control"
+                                    placeholder="https://wa.me/...">
+                            </div>
+                            <div style="margin-top: 2rem; text-align: right;">
+                                <button type="button" id="save-company-btn" class="btn">Save Company Info</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Brands Tab (Master-Detail) -->
+                <div id="brands-tab" class="tab-content" style="display: none;">
+                    <div class="split-view">
+                        <div class="list-pane">
+                            <div class="list-header">
+                                <strong>Brands List</strong>
+                                <button class="btn btn-sm" onclick="initBrandForm()">+ New</button>
+                            </div>
+                            <div id="brands-list" class="side-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="details-pane">
+                            <div id="brand-empty-state" class="empty-state">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">★</div>
+                                <div>Select a brand to edit details</div>
+                            </div>
+                            <form id="brand-form" style="display: none;">
+                                <h2 class="details-header" id="brand-form-title">Edit Brand</h2>
+                                <input type="hidden" id="brand-id">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" id="brand-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Logo URL</label>
+                                    <input type="text" id="brand-logo" class="form-control" placeholder="images/..."
+                                        required>
+                                    <input type="file" id="brand-logo-upload" accept="image/*" class="form-control"
+                                        style="margin-top: 5px;">
+                                    <small
+                                        style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                        Size: 200x150px (Transparent PNG)</small>
+                                    <img id="brand-logo-preview" class="form-preview-image">
+                                </div>
+                                <div class="form-group">
+                                    <label>Website</label>
+                                    <input type="text" id="brand-website" class="form-control">
+                                </div>
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn">Save Brand</button>
+                                    <button type="button" class="btn btn-danger" onclick="deleteCurrentBrand()"
+                                        id="btn-delete-brand">Delete</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab (Master-Detail) -->
+                <div id="products-tab" class="tab-content" style="display: none;">
+                    <div class="split-view">
+                        <div class="list-pane">
+                            <div class="list-header">
+                                <strong>Products List</strong>
+                                <button class="btn btn-sm" onclick="initProductForm()">+ New</button>
+                            </div>
+                            <div id="products-list" class="side-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="details-pane">
+                            <div id="product-empty-state" class="empty-state">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">📦</div>
+                                <div>Select a product to edit details</div>
+                            </div>
+                            <form id="product-form" style="display: none;">
+                                <h2 class="details-header" id="product-form-title">Edit Product</h2>
+                                <input type="hidden" id="product-id">
+                                <div class="form-group">
+                                    <label>Product Name</label>
+                                    <input type="text" id="product-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Brand</label>
+                                    <select id="product-brand" class="form-control" required>
+                                        <!-- Populated -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Price</label>
+                                    <input type="text" id="product-price" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image URL</label>
+                                    <input type="text" id="product-image" class="form-control" required>
+                                    <input type="file" id="product-image-upload" accept="image/*" class="form-control"
+                                        style="margin-top: 5px;">
+                                    <small
+                                        style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                        Size: 500x500px (Square, PNG/JPG)</small>
+                                    <div id="product-images-preview" class="image-preview-container"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="product-desc" rows="3" class="form-control"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                        style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                                        <input type="checkbox" id="product-featured"> Set as Featured Product
+                                    </label>
+                                </div>
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn">Save Product</button>
+                                    <button type="button" class="btn btn-danger" onclick="deleteCurrentProduct()"
+                                        id="btn-delete-product">Delete</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partners Tab (Master-Detail) -->
+                <div id="partners-tab" class="tab-content" style="display: none;">
+                    <div class="split-view">
+                        <div class="list-pane">
+                            <div class="list-header">
+                                <strong>Partners List</strong>
+                                <button class="btn btn-sm" onclick="initPartnerForm()">+ New</button>
+                            </div>
+                            <div id="partners-list" class="side-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="details-pane">
+                            <div id="partner-empty-state" class="empty-state">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">🤝</div>
+                                <div>Select a partner to edit details</div>
+                            </div>
+                            <form id="partner-form" style="display: none;">
+                                <h2 class="details-header" id="partner-form-title">Edit Partner</h2>
+                                <input type="hidden" id="partner-id">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" id="partner-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Logo URL</label>
+                                    <input type="text" id="partner-logo" class="form-control" required>
+                                    <input type="file" id="partner-logo-upload" accept="image/*" class="form-control"
+                                        style="margin-top: 5px;">
+                                    <small
+                                        style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                        Size: 200x100px (Transparent PNG)</small>
+                                    <img id="partner-logo-preview" class="form-preview-image">
+                                </div>
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn">Save Partner</button>
+                                    <button type="button" class="btn btn-danger" onclick="deleteCurrentPartner()"
+                                        id="btn-delete-partner">Delete</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Tab (Master-Detail) -->
+                <div id="services-tab" class="tab-content" style="display: none;">
+                    <div class="split-view">
+                        <div class="list-pane">
+                            <div class="list-header">
+                                <strong>Services List</strong>
+                                <button class="btn btn-sm" onclick="initServiceForm()">+ New</button>
+                            </div>
+                            <div id="services-list" class="side-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="details-pane">
+                            <div id="service-empty-state" class="empty-state">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">🛠️</div>
+                                <div>Select a service to edit details</div>
+                            </div>
+                            <form id="service-form" style="display: none;">
+                                <h2 class="details-header" id="service-form-title">Edit Service</h2>
+                                <input type="hidden" id="service-id">
+                                <div class="form-group">
+                                    <label>Service Name</label>
+                                    <input type="text" id="service-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image URL</label>
+                                    <input type="text" id="service-image" class="form-control" required>
+                                    <input type="file" id="service-image-upload" accept="image/*" class="form-control"
+                                        style="margin-top: 5px;">
+                                    <small
+                                        style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                        Size: 400x300px (JPG/PNG)</small>
+                                    <img id="service-image-preview" class="form-preview-image">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="service-desc" rows="4" class="form-control"></textarea>
+                                </div>
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn">Save Service</button>
+                                    <button type="button" class="btn btn-danger" onclick="deleteCurrentService()"
+                                        id="btn-delete-service">Delete</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pages Tab -->
+                <div id="pages-tab" class="tab-content" style="display: none;">
+                    <div class="card" style="max-width: 600px;">
+                        <h2 class="details-header">Section Visibility</h2>
+                        <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">Toggle sections to show or
+                            hide them on
+                            the website.</p>
+
+                        <div class="settings-list">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div style="margin-top: 2rem; text-align: right;">
+                            <button type="button" id="save-pages-btn" class="btn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Tab -->
+                <div id="footer-tab" class="tab-content" style="display: none;">
+                    <div class="card" style="max-width: 800px;">
+                        <h2 class="details-header">Footer Settings</h2>
+                        <form id="footer-form">
+                            <div class="form-group">
+                                <label>Footer "About Us" Text</label>
+                                <textarea id="footer-about" rows="6" class="form-control"
+                                    placeholder="Short description for the footer..."></textarea>
+                            </div>
+                            <div style="margin-top: 2rem; text-align: right;">
+                                <button type="button" id="save-footer-btn" class="btn">Save Footer Info</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Slides Tab (Master-Detail) -->
+                <div id="slides-tab" class="tab-content" style="display: none;">
+                    <div class="split-view">
+                        <div class="list-pane">
+                            <div class="list-header">
+                                <strong>Hero Slides List</strong>
+                                <button class="btn btn-sm" onclick="initSlideForm()">+ New</button>
+                            </div>
+                            <div id="slides-list" class="side-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="details-pane">
+                            <div id="slide-empty-state" class="empty-state">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">🖼️</div>
+                                <div>Select a slide to edit details</div>
+                            </div>
+                            <form id="slide-form" style="display: none;">
+                                <h2 class="details-header" id="slide-form-title">Edit Slide</h2>
+                                <input type="hidden" id="slide-id">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" id="slide-title" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subtitle</label>
+                                    <input type="text" id="slide-subtitle" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image URL</label>
+                                    <input type="text" id="slide-image" class="form-control" required>
+                                    <input type="file" id="slide-image-upload" accept="image/*" class="form-control"
+                                        style="margin-top: 5px;">
+                                    <small
+                                        style="color: var(--color-text-secondary); display: block; margin-top: 5px;">Recommended
+                                        Size: 1920x900px (High Quality JPG)</small>
+                                    <img id="slide-image-preview" class="form-preview-image">
+                                </div>
+                                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn">Save Slide</button>
+                                    <button type="button" class="btn btn-danger" onclick="deleteCurrentSlide()"
+                                        id="btn-delete-slide">Delete</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Tab (Corrected Position) -->
+                <div id="content-tab" class="tab-content" style="display: none;">
+                    <div class="card" style="max-width: 800px;">
+                        <h2 class="details-header">Page Content Management</h2>
+                        <div class="form-group">
+                            <label>Select Page to Edit</label>
+                            <select id="content-page-select" class="form-control">
+                                <option value="privacy-policy">Privacy Policy</option>
+                                <option value="terms-of-service">Terms of Service</option>
+                                <option value="who-we-are">Who We Are (Full Page)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Page Title</label>
+                            <input type="text" id="content-title" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Content (HTML supported)</label>
+                            <textarea id="content-body" rows="15" class="form-control"></textarea>
+                        </div>
+                        <div style="margin-top: 1rem; text-align: right;">
+                            <button id="save-content-btn" class="btn">Save Content</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab (Corrected Position) -->
+                <div id="settings-tab" class="tab-content" style="display: none;">
+                    <div class="card" style="max-width: 500px;">
+                        <h2 class="details-header">Admin Settings</h2>
+                        <form id="change-password-form">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="settings-username" class="form-control" value="admin" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="settings-new-password" class="form-control" required>
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button type="submit" class="btn">Update Password</button>
+                            </div>
+                        </form>
+                        <div style="margin-top: 3rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                            <button type="button" id="logout-btn" class="btn btn-danger">Logout</button>
+                        </div>
+                    </div>
+                </div>
+                </form>
+        </div>
+    </div>
+    </div>
+
+    </main>
+    </div>
+    </div>
+
+    <!-- Notification Toast (Legacy, replacing with Popup logic if desired, or keeping as backup) -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Submit Response Popup -->
+    <!-- Submit Response Popup -->
+    <div id="response-popup" class="popup-overlay">
+        <div class="popup-content">
+            <h3 id="popup-message">Saved Successfully!</h3>
+            <div class="popup-actions">
+                <button class="btn btn-primary" onclick="closePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/script.js"></script>
+</body>
+
+</html>

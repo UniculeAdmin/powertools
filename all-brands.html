@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Brands - PowerTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="vite.svg" />
+    <style>
+        .all-brands-section {
+            padding-top: 120px;
+            /* Offset for fixed navbar */
+            padding-bottom: 4rem;
+            min-height: 100vh;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .all-brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        /* Reuse footer/navbar styles from style.css */
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container navbar-container">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">PowerTools</span>
+                </div>
+                <div class="mobile-menu-icon" aria-label="Toggle menu">☰</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products-section">Products</a></li>
+                    <li><a href="index.html#brands-section">Brands</a></li>
+                    <li><a href="index.html#about-section">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <section class="section all-brands-section">
+            <div class="container">
+                <h1 class="section-title" style="text-align: center; margin-bottom: 3rem;">All Our Brands</h1>
+                <div class="all-brands-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">PowerTools</span>
+                    </div>
+                    <div class="footer-info">
+                        <p class="address-text"></p>
+                        <p class="email-text"></p>
+                        <p class="phone-text"></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p class="footer-about-text"></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#brands-section">Our Brands</a></li>
+                        <li><a href="index.html#products-section">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="footer-year"></span> <span class="footer-name"></span>. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="separator">•</span>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scroll to Top Button -->
+        <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

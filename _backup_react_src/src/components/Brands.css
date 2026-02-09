@@ -1,0 +1,128 @@
+.brands-section {
+    background-color: var(--color-bg);
+}
+
+.brands-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.brands-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 2rem;
+    padding: 1rem 0;
+    scroll-behavior: smooth;
+    width: 100%;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.brands-list::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari/Opera */
+}
+
+.brand-card {
+    min-width: 250px;
+    background-color: var(--color-surface);
+    padding: 2rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid transparent;
+    /* Init border for layout stability */
+    transition: transform var(--transition-speed), border-color var(--transition-speed);
+    cursor: pointer;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+}
+
+.brand-card.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.2);
+}
+
+.brand-logo {
+    height: 80px;
+    /* Bigger logos */
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    filter: grayscale(1);
+    transition: filter var(--transition-speed);
+}
+
+.brand-card h3 {
+    margin-bottom: 2rem;
+    /* Increased spacing */
+    font-size: 1.2rem;
+}
+
+.brand-btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 1.2rem;
+    opacity: 1;
+    transform: none;
+    transition: all var(--transition-speed);
+}
+
+/* ... existing hover styles ... */
+
+.brands-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.brands-header .section-title {
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.brands-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.scroll-btn {
+    background-color: var(--color-primary);
+    /* Solid color */
+    color: #000;
+    /* Contrast text */
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Circle */
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-btn:hover {
+    background-color: #fff;
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .brands-header {
+        flex-direction: row;
+        /* Keep row */
+        align-items: center;
+    }
+}

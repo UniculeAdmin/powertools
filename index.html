@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="vite.svg" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container navbar-container">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">PowerTools</span>
+        </div>
+        <div class="mobile-menu-icon" aria-label="Toggle menu">☰</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#products-section">Products</a></li>
+          <li><a href="#brands-section">Brands</a></li>
+          <li><a href="#about-section">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <button class="slider-arrow prev">&#10094;</button>
+      <button class="slider-arrow next">&#10095;</button>
+      <div class="hero-dots"></div>
+    </section>
+
+    <!-- About -->
+    <div id="about-section">
+      <section class="section about-section">
+        <div class="container">
+          <h2 class="section-title">Who We Are</h2>
+          <div class="about-content">
+            <p class="company-description"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services-section" class="section">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid" id="services-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Section -->
+    <div id="brands-section">
+      <section class="section brands-section">
+        <div class="container">
+          <div class="brands-header">
+            <h2 class="section-title">Our Brands</h2>
+            <div class="brands-controls">
+              <a href="all-brands.html" class="view-all-brands-btn">View All</a>
+              <div class="brands-nav">
+                <!-- <button class="scroll-btn left">&lt;</button> -->
+                <!-- <button class="scroll-btn right">&gt;</button> -->
+              </div>
+            </div>
+          </div>
+          <div class="brands-container">
+            <div class="brands-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Products -->
+    <div id="products-section">
+      <section class="section products-section default-view">
+        <div class="container">
+          <h2 class="section-title">Featured Products</h2>
+          <div style="text-align: left; margin-bottom: 2rem;">
+            <button id="view-all-btn"
+              style="display: none; background: none; border: none; padding: 0; text-decoration: underline; color: var(--color-primary); font-size: 1rem; cursor: pointer;">View
+              All Products</button>
+          </div>
+          <!-- Grid populated by JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Partners -->
+    <section class="section partners-section">
+      <div class="container">
+        <h2 class="section-title">Our Partners</h2>
+        <div class="partners-marquee">
+          <div class="partners-track">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">PowerTools</span>
+          </div>
+          <div class="footer-info">
+            <p class="address-text"></p>
+            <p class="email-text"></p>
+            <p class="phone-text"></p>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>About Us</h3>
+          <p class="footer-about-text"></p>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span class="footer-year"></span> <span class="footer-name"></span>. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-overlay" style="display: none;">
+      <!-- Content via JS -->
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

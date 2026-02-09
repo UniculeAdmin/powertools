@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - PowerTools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background: #000;
+            color: #fff;
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .page-content {
+            padding: 4rem 0;
+            min-height: 50vh;
+        }
+
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="navbar">
+            <div class="container navbar-container">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">PowerTools</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products-section">Products</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <header class="page-header">
+            <h1 id="page-title">Privacy Policy</h1>
+        </header>
+
+        <section class="page-content">
+            <div class="page-container" id="page-body">
+                Loading...
+            </div>
+        </section>
+
+        <!-- Footer (Reused via script.js logic) -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">PowerTools</span>
+                    </div>
+                    <div class="footer-info">
+                        <p class="address-text"></p>
+                        <p class="email-text"></p>
+                        <p class="phone-text"></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p class="footer-about-text"></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="footer-year"></span> <span class="footer-name"></span></p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Inline separate loader 
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/api/pages/privacy-policy');
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('page-title').textContent = data.title;
+                    document.getElementById('page-body').innerHTML = data.content; // HTML Safe
+                }
+            } catch (e) { console.error(e); }
+        });
+    </script>
+</body>
+
+</html>

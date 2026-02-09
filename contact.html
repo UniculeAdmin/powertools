@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PowerTools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="vite.svg" />
+</head>
+
+<body>
+    <div class="app">
+        <!-- Navbar -->
+        <nav class="navbar solid-nav">
+            <div class="container navbar-container">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">PowerTools</span>
+                </div>
+                <div class="mobile-menu-icon" aria-label="Toggle menu">☰</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products-section">Products</a></li>
+                    <li><a href="index.html#brands-section">Brands</a></li>
+                    <li><a href="index.html#about-section">About Us</a></li>
+                    <li class="active"><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="page-content">
+            <section class="section contact-section">
+                <div class="container">
+                    <h2 class="section-title">Contact Us</h2>
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Get In Touch</h3>
+                            <p class="contact-desc">
+                                Have questions about our products or need support? Reach out to us.
+                            </p>
+                            <div class="info-item">
+                                <strong>Address:</strong>
+                                <p class="address-text"></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Phone:</strong>
+                                <p class="phone-text"></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong>
+                                <p class="email-text"></p>
+                            </div>
+                            <form class="contact-form">
+                                <input type="text" placeholder="Your Name" required />
+                                <input type="email" placeholder="Your Email" required />
+                                <textarea placeholder="Message" rows="4" required></textarea>
+                                <button class="btn">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="map-container">
+                            <iframe id="contact-map-iframe"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31396.90367296066!2d76.095434!3d10.415865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7ede084e8574d%3A0x6b40552723145009!2sTriprayar%2C%20Kerala!5e0!3m2!1sen!2sin!4v1706646500000!5m2!1sen!2sin"
+                                width="100%" height="100%" style="border:0;" allowFullScreen="" loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade" title="Google Map"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">PowerTools</span>
+                    </div>
+                    <div class="footer-info">
+                        <p class="address-text"></p>
+                        <p class="email-text"></p>
+                        <p class="phone-text"></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p class="footer-about-text"></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#brands-section">Our Brands</a></li>
+                        <li><a href="index.html#products-section">Products</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                    <p class="phone-text"></p>
+                </div>
+                <div class="footer-social">
+                    <!-- Icons injected via JS -->
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="footer-year"></span> <span class="footer-name"></span>. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Scroll to Top Button -->
+        <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
